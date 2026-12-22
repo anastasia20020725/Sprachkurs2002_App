@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SPRACHKURS_2002">
+<title>SPRACHKURS_2002 · Deutsch lernen ohne Stress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f0;--grid:#ebe3d9;--ink:#2e2926;--red:#c0392b;--c0:#f9ebd2;--c1:#dcece2;--c2:#e6e0f0;--c3:#f7ddd2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding-bottom:76px}
+header{background:var(--bg);border-bottom:2px solid var(--ink);padding:max(10px,env(safe-area-inset-top)) 14px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brand b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.brand small{font-size:.75rem}
+select{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;font:inherit;font-size:.7rem;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:1.2rem;line-height:1.2}
+nav button.on{background:var(--c0);box-shadow:inset 0 3px 0 var(--red)}
+@media (min-width:760px){body{padding-bottom:0}
+ nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--ink);justify-content:center}
+ nav button{flex:none;flex-direction:row;font-size:.9rem;padding:12px 16px;gap:8px}}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+h2{font-size:1.5rem;font-weight:800;margin:6px 0 14px}
+.card{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--c0)}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}
+.btn{font:inherit;font-weight:700;color:#fff;border:2px solid var(--ink);background:var(--ink);border-radius:10px;padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.de{direction:ltr;unicode-bidi:isolate;text-align:left}
+.n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;margin-inline-end:8px;direction:ltr}
+.exp{font-size:.9rem;margin:6px 0 12px}
+.q{margin:10px 0;line-height:2.4}
+input.blank{width:7em;font:inherit;font-weight:700;text-align:center;direction:ltr;color:var(--ink);border:0;border-bottom:2px solid var(--ink);background:rgba(255,255,255,.8);padding:2px 4px;margin:0 3px}
+.good{background:#c9e8d3!important}.bad{background:#f5c9c3!important}
+.fb{font-weight:800;font-size:.9rem}.fb.w{color:var(--red)}
+.bar{height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--red)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.grid .card{margin:0;text-align:start;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.stop{font-size:1.25rem;font-weight:800;margin:22px 0 10px}
+.stop .x{color:var(--red);font-weight:800;margin-inline-end:6px}
+.stop s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.alt{display:flex;gap:6px;align-items:flex-start}
+.alt .t{flex:1}.alt b{font-weight:800}
+.mean{font-size:.9rem;margin-top:2px}.note{font-size:.82rem;opacity:.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.vid video,.vid iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px;background:#fff;margin-top:8px}
+#sheet{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:22px;margin-top:12px;max-width:794px}
+.nd{display:flex;gap:24px;margin:14px 0}.nd span{flex:1;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.row{margin:16px 0;line-height:1.8}
+.line{display:inline-block;width:6.5em;border-bottom:2px solid var(--ink)}
+.k{display:none;color:var(--red);font-weight:800}#sheet.show .k{display:inline}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.url{word-break:break-all;font-size:.9rem}
+.f label{display:block;font-weight:700;margin:10px 0 4px}
+.f input,.f select,.f textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:9px}
+.f textarea{min-height:84px;resize:vertical}
+.f .btn{margin-top:14px}.f .btn:disabled{opacity:.6;cursor:wait}
+.st{font-weight:800;margin:10px 0 0}.st.e{color:var(--red)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:#fff!important;padding:0}
+ body *{visibility:hidden}
+ #sheet,#sheet *{visibility:visible}
+ #sheet{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;background:var(--bg)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><b>SPRACHKURS_2002</b><small>@sprachkurs_2002</small></div>
+ <select id="langSel" aria-label="Language"></select>
+</header>
+<nav id="nav"></nav>
+<main>
+ <section id="home"></section>
+ <section id="quiz"><h2 class="de" data-i="tt"></h2><div id="quizList"></div></section>
+ <section id="alt"><h2 data-i="alt"></h2><div id="altList"></div></section>
+ <section id="sheet-s"><h2 data-i="sheet"></h2>
+  <div class="ctl"><select id="shTopic" aria-label="Topic"></select>
+  <label><input type="checkbox" id="shKey"> <span data-i="key"></span></label>
+  <button class="btn" id="printBtn" data-i="print"></button></div>
+  <div id="sheet"></div></section>
+ <section id="vid"><h2 data-i="vid"></h2><div class="chips" id="vidChips"></div><div id="vidList"></div></section>
+ <section id="com"><h2 data-i="com"></h2><div id="comList"></div></section>
+</main>
+<script>
+/* ===================== 1. CONFIG: edit links here ===================== */
+const CONFIG = {
+  handle: "@sprachkurs_2002",
+  channelUrl: "https://www.tiktok.com/@sprachkurs_2002",   // change if your page lives elsewhere
+  communityUrl: "https://tiktok.me/group/ZGd46fWEM/",       // TikTok community group
+  hubUrl: "https://anastasia-k47.github.io",
+  waitlistEndpoint: "https://formspree.io/f/mqpbydbd"       // Formspree endpoint that receives waitlist sign-ups
+};
+
+/* ===================== 2. QUIZZES: add a topic by copying one block =====================
+   s = German sentence with ____ for the blank, a = answer,
+   exp = short grammar note in [de,en,ar,ru,tr,es,fr] order. */
+const QUIZZES = [
+ {id:"seit", title:"SEIT oder SEID?", q:[{s:"Wo ____ ihr gestern gewesen?",a:"seid"},{s:"Ich lerne ____ zwei Jahren Deutsch.",a:"seit"},{s:"____ ihr bereit für den Test?",a:"Seid"}],
+  exp:["„seit“ nennt den Zeitraum (seit zwei Jahren). „seid“ ist „ihr seid“ von sein.","“seit” = since/for (time). “seid” = you (plural) are, from sein.","«seit» تعني «منذ» للزمن. «seid» تعني «أنتم تكونون» من sein.","«seit» — «с/уже» (время). «seid» — «вы есть» от sein.","«seit» = -den beri (süre). «seid» = siz …siniz (sein fiilinden).","«seit» = desde/hace (tiempo). «seid» = vosotros sois/estáis (sein).","« seit » = depuis (durée). « seid » = vous êtes (sein)."]},
+ {id:"als", title:"ALS oder WENN?", q:[{s:"____ ich Kind war, lebte ich auf dem Land.",a:"Als"},{s:"Ruf mich an, ____ du Zeit hast!",a:"wenn"},{s:"Immer ____ es regnet, nehme ich einen Schirm.",a:"wenn"}],
+  exp:["„als“ = ein einmaliges Ereignis in der Vergangenheit. „wenn“ = Gegenwart, Zukunft oder Wiederholung (immer wenn).","“als” = a single event in the past. “wenn” = present, future or repeated events (immer wenn).","«als» لحدث واحد في الماضي. «wenn» للحاضر والمستقبل أو التكرار.","«als» — разовое событие в прошлом. «wenn» — настоящее, будущее или повторение.","«als» = geçmişte tek seferlik olay. «wenn» = şimdi, gelecek ya da tekrar eden durum.","«als» = un hecho único en el pasado. «wenn» = presente, futuro o hechos repetidos.","« als » = un événement unique au passé. « wenn » = présent, futur ou répétition."]},
+ {id:"viel", title:"VIEL oder VIELE?", q:[{s:"Ich habe heute ____ Arbeit.",a:"viel"},{s:"Im Park spielen ____ Kinder.",a:"viele"},{s:"Trinkst du ____ Wasser?",a:"viel"}],
+  exp:["„viel“ + Singular/Unzählbares (viel Wasser). „viele“ + Plural (viele Kinder).","“viel” + singular/uncountable (viel Wasser). “viele” + plural (viele Kinder).","«viel» مع المفرد وما لا يُعَدّ. «viele» مع الجمع.","«viel» — с ед. числом/неисчисляемым. «viele» — с мн. числом.","«viel» = tekil/sayılamaz (viel Wasser). «viele» = çoğul (viele Kinder).","«viel» + singular/incontable. «viele» + plural.","« viel » + singulier/indénombrable. « viele » + pluriel."]},
+ {id:"wer", title:"WER oder WEN?", q:[{s:"____ hat das Fenster geöffnet?",a:"Wer"},{s:"____ hast du gestern getroffen?",a:"Wen"},{s:"____ kommt morgen zur Party?",a:"Wer"}],
+  exp:["„wer“ = Nominativ (Subjekt). „wen“ = Akkusativ (Objekt).","“wer” = nominative (subject). “wen” = accusative (object).","«wer» للفاعل (Nominativ). «wen» للمفعول به (Akkusativ).","«wer» — именительный (подлежащее). «wen» — винительный (дополнение).","«wer» = yalın hâl (özne). «wen» = -i hâli (nesne).","«wer» = nominativo (sujeto). «wen» = acusativo (objeto).","« wer » = nominatif (sujet). « wen » = accusatif (objet)."]},
+ {id:"kennen", title:"KENNEN oder WISSEN?", q:[{s:"Ich ____ diese Stadt sehr gut.",a:"kenne"},{s:"____ du, wie spät es ist?",a:"Weißt"},{s:"Wir ____ die Antwort nicht.",a:"wissen"}],
+  exp:["„kennen“ = Personen, Orte, Dinge kennen. „wissen“ = Fakten wissen.","“kennen” = to know people, places, things. “wissen” = to know facts.","«kennen» لمعرفة الأشخاص والأماكن. «wissen» لمعرفة المعلومات.","«kennen» — знать людей, места. «wissen» — знать факты.","«kennen» = kişi/yer tanımak. «wissen» = bir bilgiyi bilmek.","«kennen» = conocer personas/lugares. «wissen» = saber datos.","« kennen » = connaître (personnes, lieux). « wissen » = savoir (faits)."]},
+ {id:"artikel", title:"DER, DIE oder DAS?", q:[{s:"____ Tisch ist aus Holz.",a:"Der"},{s:"____ Lampe ist sehr hell.",a:"Die"},{s:"____ Fenster ist noch offen.",a:"Das"}],
+  exp:["der = maskulin, die = feminin, das = neutral. Lerne das Nomen immer mit Artikel.","der = masculine, die = feminine, das = neuter. Always learn a noun with its article.","der مذكر، die مؤنث، das محايد. تعلّم الاسم دائمًا مع أداته.","der — мужской, die — женский, das — средний род. Учи слово сразу с артиклем.","der = eril, die = dişil, das = nötr. İsmi hep artikeliyle öğren.","der = masculino, die = femenino, das = neutro. Aprende el sustantivo con su artículo.","der = masculin, die = féminin, das = neutre. Apprends toujours le nom avec son article."]}
+];
+
+/* ===================== 3. ALTERNATIVES ("STOP ONLY SAYING") =====================
+   say = basic phrase. Each item: [German alternative, [en,ar,ru,tr,es,fr] meaning, [noteDe, noteEn]]. */
+const ALTERNATIVES = [
+ {say:"Ich verstehe nicht", items:[
+  ["Ich verstehe nur Bahnhof!",["It's all Greek to me!","لا أفهم شيئًا!","Я ничего не понимаю!","Hiçbir şey anlamıyorum!","¡No entiendo ni una palabra!","Je n'y comprends rien !"],["Idiom, locker.","Idiom, casual."]],
+  ["Das ist mir zu hoch.",["That's over my head.","هذا فوق مستوى فهمي.","Это выше моего понимания.","Bu benim için çok zor.","Eso me queda grande.","Ça me dépasse."],["Höflicher, bei schwerem Stoff.","Politer, for hard topics."]],
+  ["Da komme ich nicht mit.",["I can't keep up.","لا أستطيع المواكبة.","Я не успеваю за ходом.","Yetişemiyorum.","No puedo seguir el ritmo.","Je ne suis pas."],["Wenn es zu schnell geht.","When the pace is too fast."]]]},
+ {say:"Das ist teuer", items:[
+  ["Das ist ganz schön happig!",["That's pretty steep!","هذا باهظ جدًا!","Ничего себе цена!","Bu baya pahalı!","¡Eso es bastante caro!","C'est plutôt salé !"],["Umgangssprachlich.","Colloquial."]],
+  ["Das geht ins Geld.",["That adds up fast.","هذا يكلّف الكثير.","Это влетает в копеечку.","Bu çok masraf yapar.","Eso se paga caro.","Ça coûte vite cher."],["Wenn sich Kosten summieren.","When costs add up."]],
+  ["Das ist nicht gerade billig.",["That's not exactly cheap.","هذا ليس رخيصًا تمامًا.","Это не совсем дёшево.","Pek ucuz sayılmaz.","No es precisamente barato.","Ce n'est pas vraiment donné."],["Neutral, höflich.","Neutral and polite."]]]},
+ {say:"Ich freue mich", items:[
+  ["Ich freu mich riesig!",["I'm so excited!","أنا سعيد جدًا!","Я безумно рад(а)!","Çok seviniyorum!","¡Me hace muchísima ilusión!","Je suis super content(e) !"],["Gesprochen, sehr herzlich.","Spoken and warm."]],
+  ["Ich bin total happy!",["I'm totally happy!","أنا سعيد تمامًا!","Я абсолютно счастлив(а)!","Çok mutluyum!","¡Estoy feliz!","Je suis trop content(e) !"],["Jugendsprache.","Casual, youth speech."]],
+  ["Das macht mich glücklich.",["That makes me happy.","هذا يسعدني.","Это делает меня счастливым.","Bu beni mutlu ediyor.","Eso me hace feliz.","Ça me rend heureux."],["Neutral, auch schriftlich.","Neutral, works in writing."]]]},
+ {say:"Ich bin beschäftigt", items:[
+  ["Ich bin im Stress.",["I'm stressed and swamped.","أنا تحت ضغط.","Я в запаре.","Yoğunum, stres altındayım.","Estoy agobiado/a.","Je suis stressé(e)."],["Wenn es zu viel wird.","When it gets too much."]],
+  ["Ich habe viel um die Ohren.",["I have a lot on my plate.","لدي الكثير من المهام.","У меня куча дел.","Çok işim var.","Tengo mucho lío.","J'ai beaucoup à faire."],["Beliebtes Idiom.","Popular idiom."]],
+  ["Ich bin gerade busy.",["I'm busy right now.","أنا مشغول الآن.","Я сейчас занят(а).","Şu an meşgulüm.","Ahora estoy liado/a.","Je suis occupé(e) là."],["Denglisch, locker.","Casual Denglish."]]]},
+ {say:"Mir ist egal", items:[
+  ["Das ist mir wurscht.",["I couldn't care less.","لا يهمني إطلاقًا.","Мне наплевать.","Umurumda değil.","Me da igual.","Je m'en fiche."],["Sehr locker.","Very casual."]],
+  ["Mir ist alles recht.",["Anything works for me.","كل شيء مناسب لي.","Меня всё устраивает.","Bana uyar.","Todo me parece bien.","Tout me convient."],["Freundlich, flexibel.","Friendly, flexible."]],
+  ["Das spielt keine Rolle.",["It doesn't matter.","هذا لا يهم.","Это не имеет значения.","Önemli değil.","No importa.","Ça n'a pas d'importance."],["Neutral.","Neutral."]]]}
+];
+
+/* ===================== 4. VIDEOS: one object per video =====================
+   cat: "gram" or "pron". url: an EMBED url (https://www.youtube.com/embed/ID) or a local .mp4 path. "" = placeholder. */
+const VIDEOS = [
+ {cat:"pron", title:{de:"Aussprache: ä, ö, ü", en:"Pronunciation: ä, ö, ü"}, url:""},
+ {cat:"pron", title:{de:"Aussprache: ch und sch", en:"Pronunciation: ch and sch"}, url:""},
+ {cat:"gram", title:{de:"Grammatik: der, die, das", en:"Grammar: der, die, das"}, url:""},
+ {cat:"gram", title:{de:"Grammatik: als oder wenn", en:"Grammar: als or wenn"}, url:""}
+];
+
+/* ===================== 5. TRANSLATIONS: UI text per language ===================== */
+const LANGS = ["de","en","ar","ru","tr","es","fr"];
+const LANG_NAMES = {de:"Deutsch",en:"English",ar:"العربية",ru:"Русский",tr:"Türkçe",es:"Español",fr:"Français"};
+const TRANSLATIONS = {
+de:{home:"Start",quiz:"Quiz",alt:"Alltag",sheet:"Blätter",vid:"Videos",com:"Gruppe",hi:"Deutsch lernen ohne Stress",lv:"Niveau A2 → B2",prog:"Richtige Antworten",go:"Öffnen",check:"Prüfen",listen:"Anhören",ok:"Richtig!",no:"Noch nicht. Lösung: ",score:"Punkte",name:"Name",date:"Datum",key:"Lösungen zeigen",print:"Drucken / Als PDF speichern",copy:"Link kopieren",copied:"Kopiert!",stop:"Sag nicht nur:",all:"Alle",pron:"Aussprache",gram:"Grammatik",novid:"Noch kein Video. Trage einen Link in VIDEOS ein.",tt:"Teste dein Deutsch!",tg:"TikTok-Community-Gruppe",ch:"Lernkanal",hub:"Hub-Seite",wl:"Warteliste Online-Lerngruppe",wlm:"Link folgt bald",inst:"Fülle die Lücken aus.",email:"E-Mail",level:"Aktuelles Deutschniveau",msg:"Nachricht (optional)",join:"Auf die Warteliste",sending:"Wird gesendet …",wok:"Danke! Du stehst auf der Warteliste.",werr:"Das hat leider nicht geklappt. Bitte versuche es später noch einmal."},
+en:{home:"Home",quiz:"Quizzes",alt:"Everyday",sheet:"Worksheets",vid:"Videos",com:"Study group",hi:"Learn German without stress",lv:"Levels A2 → B2",prog:"Correct answers",go:"Open",check:"Check",listen:"Listen",ok:"Correct!",no:"Not yet. Answer: ",score:"Score",name:"Name",date:"Date",key:"Show answer key",print:"Print / Save as PDF",copy:"Copy link",copied:"Copied!",stop:"STOP ONLY SAYING:",all:"All",pron:"Pronunciation",gram:"Grammar",novid:"No video yet. Add a link to VIDEOS in the script.",tt:"Test your German!",tg:"TikTok community group",ch:"Learning channel",hub:"Hub page",wl:"Online study group waitlist",wlm:"Link coming soon",inst:"Fill in the blanks.",email:"Email",level:"Current German level",msg:"Message (optional)",join:"Join the waitlist",sending:"Sending…",wok:"Thank you! You're on the waitlist.",werr:"Something went wrong. Please try again later."},
+ar:{home:"الرئيسية",quiz:"اختبارات",alt:"يومي",sheet:"أوراق عمل",vid:"فيديو",com:"المجموعة",hi:"تعلّم الألمانية بدون ضغط",lv:"المستوى A2 → B2",prog:"إجابات صحيحة",go:"افتح",check:"تحقق",listen:"استمع",ok:"صحيح!",no:"ليس بعد. الجواب: ",score:"النتيجة",name:"الاسم",date:"التاريخ",key:"إظهار الإجابات",print:"طباعة / حفظ PDF",copy:"نسخ الرابط",copied:"تم النسخ!",stop:"توقّف عن قول هذا فقط:",all:"الكل",pron:"النطق",gram:"القواعد",novid:"لا يوجد فيديو بعد. أضف رابطًا في VIDEOS.",tt:"اختبر ألمانيتك!",tg:"مجموعة تيك توك",ch:"قناة التعلّم",hub:"صفحة الموقع",wl:"قائمة انتظار مجموعة الدراسة",wlm:"الرابط قريبًا",inst:"املأ الفراغات.",email:"البريد الإلكتروني",level:"مستواك الحالي في الألمانية",msg:"رسالة (اختياري)",join:"انضم إلى قائمة الانتظار",sending:"جارٍ الإرسال…",wok:"شكرًا! تمت إضافتك إلى قائمة الانتظار.",werr:"حدث خطأ. حاول مرة أخرى لاحقًا."},
+ru:{home:"Главная",quiz:"Тесты",alt:"Повседневное",sheet:"Листы",vid:"Видео",com:"Группа",hi:"Учи немецкий без стресса",lv:"Уровни A2 → B2",prog:"Верных ответов",go:"Открыть",check:"Проверить",listen:"Слушать",ok:"Верно!",no:"Пока нет. Ответ: ",score:"Баллы",name:"Имя",date:"Дата",key:"Показать ответы",print:"Печать / PDF",copy:"Копировать ссылку",copied:"Скопировано!",stop:"ХВАТИТ ГОВОРИТЬ ТОЛЬКО:",all:"Все",pron:"Произношение",gram:"Грамматика",novid:"Видео пока нет. Добавь ссылку в VIDEOS.",tt:"Проверь свой немецкий!",tg:"Группа сообщества в TikTok",ch:"Канал для учёбы",hub:"Главная страница",wl:"Лист ожидания учебной группы",wlm:"Ссылка скоро",inst:"Заполни пропуски.",email:"Эл. почта",level:"Текущий уровень немецкого",msg:"Сообщение (необязательно)",join:"Записаться в лист ожидания",sending:"Отправка…",wok:"Спасибо! Ты в листе ожидания.",werr:"Что-то пошло не так. Попробуй позже."},
+tr:{home:"Ana sayfa",quiz:"Testler",alt:"Günlük",sheet:"Çalışma kâğıdı",vid:"Videolar",com:"Grup",hi:"Stressiz Almanca öğren",lv:"Seviye A2 → B2",prog:"Doğru cevap",go:"Aç",check:"Kontrol et",listen:"Dinle",ok:"Doğru!",no:"Henüz değil. Cevap: ",score:"Puan",name:"Ad",date:"Tarih",key:"Cevapları göster",print:"Yazdır / PDF kaydet",copy:"Bağlantıyı kopyala",copied:"Kopyalandı!",stop:"SADECE ŞUNU DEMEYİ BIRAK:",all:"Hepsi",pron:"Telaffuz",gram:"Dilbilgisi",novid:"Henüz video yok. VIDEOS'a bağlantı ekle.",tt:"Almancanı test et!",tg:"TikTok topluluk grubu",ch:"Öğrenme kanalı",hub:"Ana sayfa",wl:"Çalışma grubu bekleme listesi",wlm:"Bağlantı yakında",inst:"Boşlukları doldur.",email:"E-posta",level:"Mevcut Almanca seviyen",msg:"Mesaj (isteğe bağlı)",join:"Bekleme listesine katıl",sending:"Gönderiliyor…",wok:"Teşekkürler! Bekleme listesindesin.",werr:"Bir hata oluştu. Lütfen sonra tekrar dene."},
+es:{home:"Inicio",quiz:"Tests",alt:"Cotidiano",sheet:"Fichas",vid:"Vídeos",com:"Grupo",hi:"Aprende alemán sin estrés",lv:"Niveles A2 → B2",prog:"Respuestas correctas",go:"Abrir",check:"Comprobar",listen:"Escuchar",ok:"¡Correcto!",no:"Aún no. Respuesta: ",score:"Puntos",name:"Nombre",date:"Fecha",key:"Mostrar soluciones",print:"Imprimir / Guardar PDF",copy:"Copiar enlace",copied:"¡Copiado!",stop:"DEJA DE DECIR SOLO:",all:"Todos",pron:"Pronunciación",gram:"Gramática",novid:"Aún no hay vídeo. Añade un enlace en VIDEOS.",tt:"¡Pon a prueba tu alemán!",tg:"Grupo de la comunidad en TikTok",ch:"Canal de aprendizaje",hub:"Página principal",wl:"Lista de espera del grupo de estudio",wlm:"Enlace próximamente",inst:"Completa los huecos.",email:"Correo electrónico",level:"Nivel actual de alemán",msg:"Mensaje (opcional)",join:"Unirme a la lista de espera",sending:"Enviando…",wok:"¡Gracias! Ya estás en la lista de espera.",werr:"Algo salió mal. Inténtalo de nuevo más tarde."},
+fr:{home:"Accueil",quiz:"Quiz",alt:"Quotidien",sheet:"Fiches",vid:"Vidéos",com:"Groupe",hi:"Apprends l'allemand sans stress",lv:"Niveaux A2 → B2",prog:"Bonnes réponses",go:"Ouvrir",check:"Vérifier",listen:"Écouter",ok:"Correct !",no:"Pas encore. Réponse : ",score:"Score",name:"Nom",date:"Date",key:"Afficher les corrigés",print:"Imprimer / Enregistrer en PDF",copy:"Copier le lien",copied:"Copié !",stop:"ARRÊTE DE DIRE SEULEMENT :",all:"Tout",pron:"Prononciation",gram:"Grammaire",novid:"Pas encore de vidéo. Ajoute un lien dans VIDEOS.",tt:"Teste ton allemand !",tg:"Groupe communautaire TikTok",ch:"Chaîne d'apprentissage",hub:"Page d'accueil",wl:"Liste d'attente du groupe d'étude",wlm:"Lien bientôt",inst:"Complète les trous.",email:"E-mail",level:"Niveau d'allemand actuel",msg:"Message (facultatif)",join:"Rejoindre la liste d'attente",sending:"Envoi…",wok:"Merci ! Tu es sur la liste d'attente.",werr:"Une erreur s'est produite. Réessaie plus tard."}
+};
+
+/* ===================== 6. APP CODE (no need to edit) ===================== */
+const $ = s => document.querySelector(s);
+const TOTAL = QUIZZES.reduce((n,x)=>n+x.q.length,0);
+let lang = localStorage.getItem("lang"); if(!LANGS.includes(lang)) lang = "de";
+let done; try{ done = JSON.parse(localStorage.getItem("done")||"[]"); }catch(e){ done = []; }
+let vidFilter = "all";
+const t = k => (TRANSLATIONS[lang]&&TRANSLATIONS[lang][k]) || TRANSLATIONS.en[k];
+const li = () => LANGS.indexOf(lang);
+const pick = o => o[lang] || o.en || o.de;
+const TABS = [["home","⌂","home"],["quiz","✎","quiz"],["alt","❝","alt"],["sheet-s","⎙","sheet"],["vid","▶","vid"],["com","☰","com"]];
+const save = () => localStorage.setItem("done", JSON.stringify(done));
+
+function speak(text, after){            // German text-to-speech (Web Speech API)
+  if(!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = .9;
+  if(after) u.onend = after;
+  speechSynthesis.speak(u);
+}
+function speakBlank(before, after){     // reads the sentence with a pause at the blank
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const rest = () => after && setTimeout(()=>speak(after), 1100);
+  before ? speak(before, rest) : rest();
+}
+function show(id){
+  document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on", s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===id));
+  window.scrollTo(0,0);
+}
+function renderNav(){
+  $("#nav").innerHTML = TABS.map(([id,ic,k])=>`<button data-go="${id}"><span aria-hidden="true">${ic}</span>${t(k)}</button>`).join("");
+}
+function renderHome(){
+  const pct = Math.round(done.length/TOTAL*100);
+  $("#home").innerHTML = `<div class="card c0"><div style="font-size:1.6rem;font-weight:800">SPRACHKURS_2002</div>
+   <div>${t("hi")} · ${t("lv")}</div>
+   <p style="margin:12px 0 0"><b>${t("prog")}: ${done.length} / ${TOTAL}</b></p>
+   <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>
+   <div class="grid">${[["quiz","quiz","c1"],["alt","alt","c2"],["sheet-s","sheet","c3"],["vid","vid","c0"],["com","com","c1"]].map(([id,k,c],i)=>`<button class="card ${c}" data-go="${id}"><span class="n">${i+1}</span>${t(k)}</button>`).join("")}</div>`;
+}
+function renderQuiz(){
+  $("#quizList").innerHTML = QUIZZES.map((tp,i)=>{
+    const sc = tp.q.filter((_,j)=>done.includes(tp.id+j)).length;
+    return `<div class="card c${i%4}"><h3 class="de" style="margin:0;font-size:1.2rem;font-weight:800">${tp.title}</h3>
+    <p class="exp">${tp.exp[li()]}</p>`+
+    tp.q.map((q,j)=>{
+      const [a,b] = q.s.split("____");
+      return `<div class="q" data-id="${tp.id+j}" data-a="${q.a}" data-b="${a.trim()}" data-f="${b.trim()}">
+       <span class="de"><span class="n">${j+1}.</span>${a}<input class="blank" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${j+1}">${b}</span>
+       <button class="btn chk">${t("check")}</button> <button class="btn o lis">🔊 ${t("listen")}</button> <span class="fb"></span></div>`;
+    }).join("")+`<b>${t("score")}: <span class="sc">${sc}</span> / ${tp.q.length}</b></div>`;
+  }).join("");
+}
+function renderAlts(){
+  $("#altList").innerHTML = ALTERNATIVES.map(g=>`<div class="stop"><span class="x">✕</span><s class="de">„${g.say}“</s></div>`+
+   g.items.map((it,j)=>{
+     const meaning = lang==="de" ? "" : `<div class="mean">${it[1][li()-1]}</div>`;
+     return `<div class="card c${j}"><div class="alt"><span class="n">${j+1}.</span><div class="t"><b class="de">${it[0]}</b>${meaning}
+      <div class="note">${lang==="de"?it[2][0]:it[2][1]}</div></div>
+      <button class="btn o" data-say="${it[0]}" aria-label="${t("listen")}">🔊</button></div></div>`;
+   }).join("")).join("");
+}
+function renderSheet(){
+  const sel = $("#shTopic"), cur = sel.value || QUIZZES[0].id;
+  sel.innerHTML = QUIZZES.map(x=>`<option value="${x.id}">${x.title}</option>`).join(""); sel.value = cur;
+  const tp = QUIZZES.find(x=>x.id===cur);
+  $("#sheet").innerHTML = `<b style="font-size:1.4rem;font-weight:800">SPRACHKURS_2002</b> <small>@sprachkurs_2002</small>
+   <h3 class="de" style="margin:10px 0 0">${tp.title}</h3><div class="nd"><span>${t("name")}:</span><span>${t("date")}:</span></div>
+   <p>${t("inst")}</p>${tp.q.map((q,j)=>`<div class="row de"><span class="n">${j+1}.</span>${q.s.replace("____",`<span class="line"></span> <span class="k">(${q.a})</span>`)}</div>`).join("")}`;
+  $("#sheet").classList.toggle("show", $("#shKey").checked);
+}
+function renderVideos(){
+  $("#vidChips").innerHTML = ["all","gram","pron"].map(c=>`<button class="chip${c===vidFilter?" on":""}" data-f="${c}">${t(c)}</button>`).join("");
+  const list = VIDEOS.filter(v=>vidFilter==="all"||v.cat===vidFilter);
+  $("#vidList").innerHTML = list.map((v,i)=>{
+    const u = v.url;
+    const media = !u ? `<p class="note">${t("novid")}</p>` : /\.mp4($|\?)/i.test(u) ? `<video controls preload="none" src="${u}"></video>` : `<iframe src="${u}" title="${pick(v.title)}" allowfullscreen loading="lazy"></iframe>`;
+    return `<div class="card vid c${i%4}"><b class="de">${pick(v.title)}</b> <small>· ${t(v.cat)}</small>${media}</div>`;
+  }).join("");
+}
+function renderCom(){
+  const card = (c,title,url,link) => `<div class="card ${c}"><b>${title}</b><p class="url de">${url}</p>
+   <a class="btn" href="${link}" target="_blank" rel="noopener">${t("go")}</a> <button class="btn o" data-copy="${link}">${t("copy")}</button></div>`;
+  $("#comList").innerHTML =
+   `<form id="wlForm" class="card c3 f"><b>${t("wl")}</b>
+    <label for="wlN">${t("name")}</label><input id="wlN" name="name" required autocomplete="name">
+    <label for="wlE">${t("email")}</label><input id="wlE" name="email" type="email" dir="ltr" required autocomplete="email">
+    <label for="wlL">${t("level")}</label><select id="wlL" name="german_level" dir="ltr"><option>A2</option><option>B1</option><option>B2</option></select>
+    <label for="wlM">${t("msg")}</label><textarea id="wlM" name="message"></textarea>
+    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">${t("join")}</button><p class="st" id="wlSt" role="status" aria-live="polite"></p></form>` +
+   card("c0",t("ch"),CONFIG.handle,CONFIG.channelUrl) +
+   card("c1",t("tg"),CONFIG.communityUrl,CONFIG.communityUrl) +
+   card("c2",t("hub"),CONFIG.hubUrl,CONFIG.hubUrl);
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";   // German content stays LTR via .de
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent = t(e.dataset.i));
+  renderNav(); renderHome(); renderQuiz(); renderAlts(); renderSheet(); renderVideos(); renderCom();
+  const on = document.querySelector("main>section.on"); show(on ? on.id : "home");
+}
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]"); if(g) return show(g.dataset.go);
+  const s = e.target.closest("[data-say]"); if(s){ if("speechSynthesis" in window) speechSynthesis.cancel(); return speak(s.dataset.say); }
+  const f = e.target.closest("[data-f].chip"); if(f){ vidFilter = f.dataset.f; return renderVideos(); }
+  const c = e.target.closest("[data-copy]");
+  if(c){
+    const ok = () => { c.textContent = t("copied"); setTimeout(()=>c.textContent=t("copy"),1500); };
+    if(navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(ok,()=>{});
+    else { const a=document.createElement("textarea"); a.value=c.dataset.copy; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); ok(); }
+    return;
+  }
+  const q = e.target.closest(".q");
+  if(q && e.target.closest(".lis")) return speakBlank(q.dataset.b, q.dataset.f);
+  if(q && e.target.closest(".chk")){
+    const inp = q.querySelector("input"), fb = q.querySelector(".fb");
+    const right = inp.value.trim().toLowerCase() === q.dataset.a.toLowerCase();
+    inp.classList.toggle("good", right); inp.classList.toggle("bad", !right);
+    fb.className = "fb" + (right ? "" : " w");
+    fb.textContent = right ? "✓ "+t("ok") : "✕ "+t("no")+q.dataset.a;
+    if(right && !done.includes(q.dataset.id)){ done.push(q.dataset.id); save(); renderHome(); }
+    const card = q.closest(".card");
+    card.querySelector(".sc").textContent = [...card.querySelectorAll(".q")].filter(x=>done.includes(x.dataset.id)).length;
+  }
+});
+document.addEventListener("submit", async e=>{
+  if(e.target.id!=="wlForm") return;
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("button[type=submit]"), st = $("#wlSt");
+  btn.disabled = true; st.className = "st"; st.textContent = t("sending");
+  try{
+    const r = await fetch(CONFIG.waitlistEndpoint, {method:"POST", headers:{"Accept":"application/json"}, body:new FormData(f)});
+    if(!r.ok) throw new Error(r.status);
+    f.reset(); st.textContent = "✓ " + t("wok");
+  }catch(err){ st.className = "st e"; st.textContent = "✕ " + t("werr"); }
+  btn.disabled = false;
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.classList.contains("blank")) e.target.closest(".q").querySelector(".chk").click(); });
+$("#langSel").innerHTML = LANGS.map(l=>`<option value="${l}">${LANG_NAMES[l]}</option>`).join("");
+$("#langSel").value = lang;
+$("#langSel").addEventListener("change", e=>{ lang = e.target.value; localStorage.setItem("lang", lang); applyLang(); });
+$("#shTopic").addEventListener("change", renderSheet);
+$("#shKey").addEventListener("change", renderSheet);
+$("#printBtn").addEventListener("click", ()=>window.print());
+applyLang(); show("home");
+</script>
+</body>
+</html>
