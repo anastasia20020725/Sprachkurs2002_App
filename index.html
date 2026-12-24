@@ -101,6 +101,7 @@ textarea.ruled{width:100%;font:inherit;color:var(--ink);border:2px solid var(--i
  <section id="slang"><h2 data-i="slang"></h2><div class="chips" id="slangChips"></div><div id="slangList"></div></section>
  <section id="vid"><h2 data-i="vid"></h2><div class="chips" id="vidChips"></div><div id="vidList"></div></section>
  <section id="zoom"><h2 data-i="zoom"></h2><div id="zoomList"></div></section>
+ <section id="rec"><h2>Recordings checklist</h2><div id="recList"></div></section>
 </main>
 <script>
 /* ===================== 1. CONFIG: edit links here ===================== */
@@ -109,7 +110,13 @@ const CONFIG = {
   channelUrl: "https://www.tiktok.com/@sprachkurs_2002",   // change if your page lives elsewhere
   hubUrl: "https://anastasia-k47.github.io",
   communityUrl: "https://tiktok.me/group/ZGd46fWEM/",       // TikTok community group
-  waitlistEndpoint: "https://formspree.io/f/mqpbydbd"       // Formspree endpoint for the Zoom group waitlist
+  waitlistEndpoint: "https://formspree.io/f/mqpbydbd",      // Formspree endpoint for the Zoom group waitlist
+  /* YOUR OWN VOICE: put your recordings in this folder next to index.html (e.g. audio/ich-verstehe-nur-bahnhof.mp3).
+     Open the app with #recordings at the end of the URL to see the exact file names you need.
+     Anything without a recording falls back to the computer voice. Set ownVoice to false to always use the computer voice. */
+  ownVoice: true,
+  audioFolder: "audio/",
+  audioExt: "mp3"
 };
 
 /* ===================== 2. GRAMMAR_BANK =====================
@@ -281,6 +288,25 @@ function speakBlank(before, after){        // reads the sentence with a pause at
   before ? speak(before, rest) : rest();
 }
 
+/* --- your own recorded voice, with computer voice as fallback --- */
+const slug = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let clip = null;
+function playClip(text, fallback){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(clip){ clip.pause(); clip = null; }
+  if(!CONFIG.ownVoice) return fallback();
+  const a = new Audio(CONFIG.audioFolder+slug(text)+"."+CONFIG.audioExt); clip = a;
+  let fell = false; const fb = () => { if(!fell){ fell = true; fallback(); } };
+  a.addEventListener("error", fb);                                   // no recording found
+  a.play().catch(err=>{ if(err.name!=="NotAllowedError") fb(); });
+}
+function allPhrases(){                                               // every phrase that can be read aloud
+  const out = [];
+  GRAMMAR_BANK.forEach(tp=>tp.items.forEach(q=>out.push({text:q.s, note:"say the sentence and pause where the blank is"})));
+  SLANG_BANK.forEach(g=>g.items.forEach(it=>out.push({text:it[0], note:""})));
+  return out;
+}
+
 /* --- streak and progress --- */
 const getStreak = () => { try{ return JSON.parse(localStorage.getItem("streak")||"{}"); }catch(e){ return {}; } };
 const yesterday = () => { const y=new Date(); y.setDate(y.getDate()-1); return iso(y); };
@@ -312,7 +338,7 @@ function renderToday(){
 /* one fill-in-the-blank row. kind "sheet" = auto-checks on change; "topic" = has its own Check button */
 function qHTML(q,n,kind){
   const [a,b] = q.s.split("____");
-  return `<div class="q" data-id="${q.id}" data-a="${esc(q.a)}" data-b="${esc(a.trim())}" data-f="${esc(b.trim())}">
+  return `<div class="q" data-id="${q.id}" data-s="${esc(q.s)}" data-a="${esc(q.a)}" data-b="${esc(a.trim())}" data-f="${esc(b.trim())}">
    <span class="de"><span class="n">${n}.</span>${a}<input class="blank" data-k="${q.id}" value="${esc(ans[q.id]||"")}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n}">${b}</span>
    ${kind==="sheet"?`<span class="k">(${q.a})</span>`:`<button class="btn chk">${t("check")}</button>`}
    <button class="btn o lis np" aria-label="${t("listen")}">🔊${kind==="sheet"?"":" "+t("listen")}</button> <span class="fb np"></span></div>`;
@@ -373,11 +399,16 @@ function renderZoom(){
     <button class="btn" type="submit">${t("join")}</button><p class="st" id="wlSt" role="status" aria-live="polite"></p></form>`+
    card("c0",t("ch"),CONFIG.handle,CONFIG.channelUrl)+card("c1",t("tg"),CONFIG.communityUrl,CONFIG.communityUrl)+card("c2",t("hub"),CONFIG.hubUrl,CONFIG.hubUrl);
 }
+function renderRec(){                       // teacher tool: open the app with #recordings at the end of the URL
+  const ph = allPhrases();
+  $("#recList").innerHTML = `<div class="card c1"><b>${ph.length} files</b><p class="note" style="opacity:1">Record each line in your own voice, save as <b>.${CONFIG.audioExt}</b>, and upload the files to the <b>${CONFIG.audioFolder}</b> folder next to index.html. File names must match exactly. Missing files use the computer voice.</p></div>`+
+   ph.map((x,i)=>`<div class="card c${i%4}" style="padding:10px"><span class="de"><b>${esc(x.text)}</b></span><div class="url">${CONFIG.audioFolder}${slug(x.text)}.${CONFIG.audioExt}</div>${x.note?`<div class="note">${x.note}</div>`:""}</div>`).join("");
+}
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";   // German content stays LTR via .de
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent = t(e.dataset.i));
-  renderNav(); renderToday(); renderSheet(); renderTopics(); renderSlang(); renderVideos(); renderZoom();
+  renderNav(); renderToday(); renderSheet(); renderTopics(); renderSlang(); renderVideos(); renderZoom(); renderRec();
   const on = document.querySelector("main>section.on"); show(on ? on.id : "today");
 }
 
@@ -407,7 +438,7 @@ document.addEventListener("click", e=>{
   if(lv){ level = lv.dataset.lv; localStorage.setItem("level", level); newDailySheet(); renderToday(); return renderSheet(); }
   const sf = e.target.closest("[data-sf]"); if(sf){ slangF = sf.dataset.sf; return renderSlang(); }
   const vf = e.target.closest("[data-vf]"); if(vf){ vidF = vf.dataset.vf; return renderVideos(); }
-  const s = e.target.closest("[data-say]"); if(s){ if("speechSynthesis" in window) speechSynthesis.cancel(); return speak(s.dataset.say); }
+  const s = e.target.closest("[data-say]"); if(s) return playClip(s.dataset.say, ()=>speak(s.dataset.say));
   const c = e.target.closest("[data-copy]");
   if(c){
     const ok = () => { c.textContent = t("copied"); setTimeout(()=>c.textContent=t("copy"),1500); };
@@ -416,7 +447,7 @@ document.addEventListener("click", e=>{
     return;
   }
   const q = e.target.closest(".q");
-  if(q && e.target.closest(".lis")) return speakBlank(q.dataset.b, q.dataset.f);
+  if(q && e.target.closest(".lis")) return playClip(q.dataset.s, ()=>speakBlank(q.dataset.b, q.dataset.f));
   if(q && e.target.closest(".chk")) checkQ(q);
 });
 document.addEventListener("input", e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k) ans[k]=e.target.value; });
@@ -432,9 +463,17 @@ document.addEventListener("submit", async e=>{
   btn.disabled = true; st.className = "st"; st.textContent = t("sending");
   try{
     const r = await fetch(CONFIG.waitlistEndpoint, {method:"POST", headers:{"Accept":"application/json"}, body:new FormData(f)});
-    if(!r.ok) throw new Error(r.status);
+    if(!r.ok){                                   // read Formspree's own reason so problems are easy to find
+      let why = ""; try{ const j = await r.json(); why = (j.errors||[]).map(x=>x.message).join(" ")||j.error||""; }catch(x){}
+      throw new Error("HTTP "+r.status+(why?": "+why:""));
+    }
     f.reset(); st.textContent = "✓ "+t("wok");
-  }catch(err){ st.className = "st e"; st.textContent = "✕ "+t("werr"); }
+  }catch(err){
+    console.error("Waitlist error:", err);
+    st.className = "st e";
+    const hint = location.protocol==="file:" ? " (file://: open the page via GitHub Pages)" : (err && err.message && err.message!=="Failed to fetch" ? " ("+err.message+")" : " (network / blocked?)");
+    st.textContent = "✕ "+t("werr")+hint;
+  }
   btn.disabled = false;
 });
 $("#langSel").innerHTML = LANGS.map(l=>`<option value="${l}">${LANG_NAMES[l]}</option>`).join("");
@@ -450,7 +489,7 @@ $("#newBtn").addEventListener("click", ()=>{        // extra random practice she
 document.addEventListener("visibilitychange", ()=>{   // new day while the app was open: rotate to the new daily sheet
   if(!document.hidden && mode==="daily" && sheet && sheet.date!==iso(new Date())){ newDailySheet(); renderSheet(); renderToday(); }
 });
-newDailySheet(); applyLang(); show("today");
+newDailySheet(); applyLang(); show(location.hash==="#recordings" ? "rec" : "today");
 </script>
 </body>
 </html>
