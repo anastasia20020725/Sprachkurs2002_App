@@ -464,7 +464,7 @@ document.addEventListener("submit", async e=>{
   try{
     const r = await fetch(CONFIG.waitlistEndpoint, {method:"POST", headers:{"Accept":"application/json"}, body:new FormData(f)});
     if(!r.ok){                                   // read Formspree's own reason so problems are easy to find
-      let why = ""; try{ const j = await r.json(); why = (j.errors||[]).map(x=>x.message).join(" ")||j.error||""; }catch(x){}
+      let why = ""; try{ const j = await r.json(); console.log("Formspree response:", j); why = (j.errors||[]).map(x=>(x.field?x.field+" ":"")+(x.message||x.code||"")).join("; ")||j.error||""; }catch(x){}
       throw new Error("HTTP "+r.status+(why?": "+why:""));
     }
     f.reset(); st.textContent = "✓ "+t("wok");
